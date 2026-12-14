@@ -2,7 +2,12 @@ const path = require('path');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  allowedDevOrigins: ["*.preview.same-app.com"],
+  allowedDevOrigins: [
+    "*.preview.same-app.com",
+    "http://172.20.10.2",
+    "http://172.20.10.2:3000",
+    "https://172.20.10.2",
+  ],
   images: {
     unoptimized: true,
     domains: [

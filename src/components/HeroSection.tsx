@@ -3,6 +3,14 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowDown, Github, LinkedinIcon, Mail, Sparkles } from "lucide-react";
+import dynamic from "next/dynamic";
+
+const Avatar3D = dynamic(() => import("@/components/Avatar3D"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[340px] sm:h-[390px] w-full rounded-2xl border border-[#a35b4b]/45 bg-gradient-to-b from-[#24161a] to-[#161019] animate-pulse" />
+  ),
+});
 
 const HeroSection = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -21,11 +29,11 @@ const HeroSection = () => {
   return (
     <section
       id="accueil"
-      className="min-h-screen flex items-center justify-center relative px-4 sm:px-8 pt-24 pb-12"
+      className="min-h-screen flex items-center justify-center relative px-4 sm:px-8 pt-24 pb-12 bg-gradient-to-b from-[#2b1718]/55 via-[#1c1216]/35 to-transparent"
     >
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-24 left-8 w-48 h-48 bg-primary/20 blur-3xl rounded-full" />
-        <div className="absolute bottom-16 right-8 w-52 h-52 bg-indigo-500/20 blur-3xl rounded-full" />
+        <div className="absolute top-24 left-8 w-48 h-48 bg-[#d08b6a]/25 blur-3xl rounded-full" />
+        <div className="absolute bottom-16 right-8 w-52 h-52 bg-[#8f3f3f]/20 blur-3xl rounded-full" />
       </div>
 
       <div className="container-width section-padding relative z-10">
@@ -45,12 +53,12 @@ const HeroSection = () => {
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
                   <span className="text-gradient">Johan BILE</span>
                 </h1>
-                <h2 className="mt-3 text-lg sm:text-xl text-muted-foreground">
+                <h2 className="mt-3 text-lg sm:text-xl text-[#f2c69a]">
                   Data / AI Developer - Lille
                 </h2>
               </div>
 
-              <p className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed">
+              <p className="text-base sm:text-lg text-[#e7be97] max-w-xl leading-relaxed">
                 Je conçois des solutions data et IA utiles au metier: automatisation
                 des processus, pipelines de donnees et modeles predictifs. Objectif:
                 transformer la complexite technique en impact concret.
@@ -113,11 +121,7 @@ const HeroSection = () => {
             </div>
 
             <div className="glass-strong rounded-2xl p-3 shadow-2xl shadow-primary/10">
-              <img
-                src="/banner-linkedin.png"
-                alt="Banniere personnelle de Johan Bile"
-                className="w-full h-auto rounded-xl border border-border/60"
-              />
+              <Avatar3D />
             </div>
           </div>
         </div>

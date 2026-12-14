@@ -51,7 +51,7 @@ const SkillsSection = () => {
             <div className="flex-1 space-y-6">
               <h3 className="text-xl sm:text-2xl font-semibold mb-4">Competences techniques</h3>
               {hardSkills.map((category) => (
-                <Card key={category.titre} className="border-border/70 bg-card/70">
+                <Card key={category.titre} className="glass-strong">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
                       <category.icon className="w-5 h-5" /> {category.titre}
@@ -73,7 +73,7 @@ const SkillsSection = () => {
             <div className="flex-1 space-y-8 mt-6 lg:mt-0">
               <div className="space-y-4">
                 <h3 className="text-xl sm:text-2xl font-semibold mb-4">Soft skills</h3>
-                <Card className="border-border/70 bg-card/70">
+                <Card className="glass-strong">
                   <CardContent className="p-5 flex flex-wrap gap-2">
                     {softSkills.map((skill) => (
                       <Badge key={skill} variant="secondary">
@@ -86,7 +86,7 @@ const SkillsSection = () => {
 
               <div className="space-y-4">
                 <h3 className="text-xl sm:text-2xl font-semibold mb-4">Langues</h3>
-                <Card className="border-border/70 bg-card/70">
+                <Card className="glass-strong">
                   <CardContent className="p-5 space-y-3">
                     {langues.map((langue) => (
                       <div key={langue.nom} className="flex items-center justify-between text-sm">
@@ -101,7 +101,7 @@ const SkillsSection = () => {
           </div>
 
           <div className="mt-8">
-            <Card className="border-border/70 bg-card/70">
+            <Card className="glass-strong">
               <CardHeader>
                 <CardTitle className="text-base sm:text-lg flex items-center gap-2">
                   <Wrench className="w-5 h-5" />

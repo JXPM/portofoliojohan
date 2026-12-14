@@ -120,4 +120,28 @@
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }
+
+  .rpg-title {
+    color: #f7d8a8;
+    text-shadow: 0 2px 14px rgba(122, 37, 28, 0.35);
+  }
+
+  .rpg-surface {
+    background: linear-gradient(180deg, rgba(53, 25, 25, 0.78) 0%, rgba(22, 12, 13, 0.72) 100%);
+    border: 1px solid rgba(143, 63, 63, 0.62);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .rpg-card {
+    background: linear-gradient(160deg, rgba(42, 21, 25, 0.86) 0%, rgba(24, 14, 18, 0.82) 100%);
+    border: 1px solid rgba(143, 63, 63, 0.45);
+  }
+
+  .rpg-chip {
+    background: rgba(90, 35, 35, 0.75);
+    border: 1px solid rgba(165, 93, 75, 0.62);
+    color: #f8d4aa;
+  }
 }

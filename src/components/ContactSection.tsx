@@ -52,39 +52,40 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-20 bg-muted/20">
+    <section id="contact" className="py-20 bg-gradient-to-b from-background to-[#1a0e12]/30">
       <div className="container-width section-padding">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Contact</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Ouvert aux opportunites d'alternance, missions data et projets IA.
-          </p>
-        </div>
+        <div className="rpg-surface rounded-3xl p-5 sm:p-8">
+          <div className="text-center mb-12">
+            <h2 className="rpg-title text-3xl md:text-4xl font-bold tracking-tight mb-4">Contact</h2>
+            <p className="text-lg text-amber-100/80 max-w-2xl mx-auto">
+              Ouvert aux opportunites d'alternance, missions data et projets IA.
+            </p>
+          </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          <div className="space-y-8">
-            <Card className="glass-strong">
+          <div className="grid lg:grid-cols-2 gap-12">
+            <div className="space-y-8">
+              <Card className="rpg-card">
               <CardContent className="p-6 space-y-5">
                 <div className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-primary" />
-                  <a href="mailto:bilekouame04@gmail.com" className="hover:text-primary transition-colors">
+                  <Mail className="w-5 h-5 text-[#f4b37f]" />
+                  <a href="mailto:bilekouame04@gmail.com" className="hover:text-[#f4b37f] transition-colors">
                     bilekouame04@gmail.com
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-primary" />
-                  <a href="tel:+33781345586" className="hover:text-primary transition-colors">
+                  <Phone className="w-5 h-5 text-[#f4b37f]" />
+                  <a href="tel:+33781345586" className="hover:text-[#f4b37f] transition-colors">
                     +33 7 81 34 55 86
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <MapPin className="w-5 h-5 text-primary" />
+                  <MapPin className="w-5 h-5 text-[#f4b37f]" />
                   <span>Lille, France</span>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="glass-strong">
+            <Card className="rpg-card">
               <CardHeader>
                 <CardTitle>Reseaux</CardTitle>
               </CardHeader>
@@ -93,7 +94,7 @@ const ContactSection = () => {
                   href="https://www.linkedin.com/in/kouam%C3%A9-johan-bile-8682b8296/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass p-3 rounded-lg hover:bg-accent transition-all"
+                  className="rpg-chip p-3 rounded-lg hover:bg-[#7a3732]/80 transition-all"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="w-5 h-5" />
@@ -102,16 +103,16 @@ const ContactSection = () => {
                   href="https://github.com/JXPM"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass p-3 rounded-lg hover:bg-accent transition-all"
+                  className="rpg-chip p-3 rounded-lg hover:bg-[#7a3732]/80 transition-all"
                   aria-label="GitHub"
                 >
                   <Github className="w-5 h-5" />
                 </a>
               </CardContent>
             </Card>
-          </div>
+            </div>
 
-          <Card className="glass-strong">
+            <Card className="rpg-card">
             <CardHeader>
               <CardTitle>Envoyez-moi un message</CardTitle>
             </CardHeader>
@@ -128,7 +129,7 @@ const ContactSection = () => {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="nom" className="block text-sm font-medium mb-2">
+                    <label htmlFor="nom" className="block text-sm font-medium mb-2 text-amber-100/90">
                         Nom complet
                       </label>
                       <Input
@@ -142,7 +143,7 @@ const ContactSection = () => {
                       />
                     </div>
                     <div>
-                      <label htmlFor="email" className="block text-sm font-medium mb-2">
+                    <label htmlFor="email" className="block text-sm font-medium mb-2 text-amber-100/90">
                         Email
                       </label>
                       <Input
@@ -158,7 +159,7 @@ const ContactSection = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="sujet" className="block text-sm font-medium mb-2">
+                    <label htmlFor="sujet" className="block text-sm font-medium mb-2 text-amber-100/90">
                       Sujet
                     </label>
                     <Input
@@ -173,7 +174,7 @@ const ContactSection = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="message" className="block text-sm font-medium mb-2">
+                    <label htmlFor="message" className="block text-sm font-medium mb-2 text-amber-100/90">
                       Message
                     </label>
                     <Textarea
@@ -187,7 +188,11 @@ const ContactSection = () => {
                     />
                   </div>
 
-                  <Button type="submit" disabled={isSubmitting} className="w-full gap-2">
+                  <Button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full gap-2 bg-[#7a3732] text-amber-100 border border-[#a35b4b] hover:bg-[#8a403a]"
+                  >
                     {isSubmitting ? (
                       <>
                         <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -203,7 +208,8 @@ const ContactSection = () => {
                 </form>
               )}
             </CardContent>
-          </Card>
+            </Card>
+          </div>
         </div>
       </div>
     </section>

@@ -146,12 +146,12 @@ const ProjectsSection = () => {
       : allProjects.filter((project) => project.categorie === filtreActif);
 
   return (
-    <section id="projets" className="py-20 bg-background/80">
+    <section id="projets" className="py-20 bg-gradient-to-b from-[#1a0e12]/35 to-background/80">
       <div className="container-width section-padding">
-        <div>
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Projets selectionnes</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+        <div className="rpg-surface rounded-3xl p-5 sm:p-8">
+          <div className="text-center mb-12">
+            <h2 className="rpg-title text-3xl md:text-4xl font-bold tracking-tight mb-4">Projets selectionnes</h2>
+            <p className="text-lg text-amber-100/80 max-w-2xl mx-auto">
               Projets mis en avant + sync automatique de tes nouveaux repos GitHub.
             </p>
           </div>
@@ -163,7 +163,11 @@ const ProjectsSection = () => {
                 variant={filtreActif === categorie ? "default" : "outline"}
                 size="sm"
                 onClick={() => setFiltreActif(categorie)}
-                className="gap-2"
+                className={`gap-2 ${
+                  filtreActif === categorie
+                    ? "bg-[#7a3732] text-amber-100 border border-[#a35b4b] hover:bg-[#8a403a]"
+                    : "rpg-chip hover:bg-[#7a3732]/70"
+                }`}
               >
                 <Filter className="w-4 h-4" />
                 {categorie}
@@ -175,7 +179,7 @@ const ProjectsSection = () => {
             {projetsAffiches.map((projet) => (
               <Card
                 key={projet.id}
-                className="group glass-strong hover:border-primary/60 transition-all duration-300 overflow-hidden"
+                className="group rpg-card hover:border-[#c47a61]/70 transition-all duration-300 overflow-hidden"
               >
                 <div className="relative overflow-hidden">
                   <img
@@ -213,28 +217,28 @@ const ProjectsSection = () => {
                       <h3 className="font-semibold text-lg group-hover:text-foreground/80 transition-colors">
                         {projet.titre}
                       </h3>
-                      <Badge variant="secondary" className="text-xs">
+                      <Badge className="rpg-chip text-xs">
                         {projet.categorie}
                       </Badge>
                     </div>
 
-                    <p className="text-muted-foreground text-sm line-clamp-2">{projet.description}</p>
+                    <p className="text-amber-100/75 text-sm line-clamp-2">{projet.description}</p>
 
                     <div className="flex flex-wrap gap-1">
                       {projet.technologies.slice(0, 3).map((tech, idx) => (
-                        <Badge key={`${projet.id}-${tech}-${idx}`} variant="secondary" className="text-xs">
+                        <Badge key={`${projet.id}-${tech}-${idx}`} className="rpg-chip text-xs">
                           {tech}
                         </Badge>
                       ))}
                       {projet.technologies.length > 3 && (
-                        <Badge variant="secondary" className="text-xs">
+                        <Badge className="rpg-chip text-xs">
                           +{projet.technologies.length - 3}
                         </Badge>
                       )}
                     </div>
 
                     {projet.source === "auto" && (
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-amber-200/70">
                         <span className="inline-flex items-center gap-1">
                           <Star className="w-3.5 h-3.5" /> {projet.stars ?? 0}
                         </span>
@@ -250,7 +254,7 @@ const ProjectsSection = () => {
                       </div>
                     )}
 
-                    <p className="text-xs text-primary border border-primary/30 bg-primary/10 rounded-md px-3 py-2">
+                    <p className="text-xs text-amber-100 border border-[#a35b4b]/60 bg-[#5a2323]/50 rounded-md px-3 py-2">
                       Impact: {projet.impact}
                     </p>
                   </div>
